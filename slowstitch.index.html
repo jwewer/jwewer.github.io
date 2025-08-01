@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stitch Sampler Prompt Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: #faf4ef;
+      color: #2d2d2d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2em;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    }
+    .prompt-box {
+      border: 2px dashed #999;
+      border-radius: 1em;
+      padding: 1em 2em;
+      margin: 1em 0;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .prompt {
+      font-size: 1.2em;
+      margin: 0.5em 0;
+    }
+    button {
+      background: #6c5ce7;
+      color: white;
+      padding: 0.7em 1.5em;
+      border: none;
+      border-radius: 0.5em;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 1em;
+    }
+    button:hover {
+      background: #4834d4;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧵 Stitch Sampler Prompt Generator</h1>
+
+  <div class="prompt-box">
+    <div class="prompt" id="stitch">Stitch: —</div>
+    <div class="prompt" id="layout">Layout: —</div>
+    <div class="prompt" id="constraint">Challenge: —</div>
+  </div>
+
+  <button onclick="generatePrompt()">Generate New Prompt</button>
+
+  <script>
+    const stitches = [
+      "Backstitch",
+      "French Knot",
+      "Whipped Running Stitch",
+      "Detached Chain (Lazy Daisy)",
+      "Satin Stitch",
+      "Fly Stitch",
+      "Couching",
+      "Herringbone Stitch",
+      "Bullion Knot",
+      "Cross Stitch"
+    ];
+
+    const layouts = [
+      "Grid Formation",
+      "Spiral Pattern",
+      "Centered Mandala",
+      "Scattered Cluster",
+      "Diagonal Stripes",
+      "Border Only",
+      "Negative Space Focus",
+      "Random Placement",
+      "Radial from Center",
+      "Only Corners"
+    ];
+
+    const constraints = [
+      "One Color Only",
+      "Use Found Fabric",
+      "Non-Dominant Hand",
+      "No Knots Allowed",
+      "Use All Leftover Thread Ends",
+      "Incorporate a Button",
+      "Must Include Text",
+      "Only Straight Lines",
+      "Stitch to Music Rhythm",
+      "Cover at Least 50% of Fabric"
+    ];
+
+    function getRandomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generatePrompt() {
+      document.getElementById('stitch').textContent = "Stitch: " + getRandomItem(stitches);
+      document.getElementById('layout').textContent = "Layout: " + getRandomItem(layouts);
+      document.getElementById('constraint').textContent = "Challenge: " + getRandomItem(constraints);
+    }
+  </script>
+
+</body>
+</html>
